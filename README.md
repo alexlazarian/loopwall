@@ -2,8 +2,9 @@
 
 <h1 align="center">Loopwall</h1>
 
-<p align="center">Any video, looping as your Mac wallpaper.<br>
-A tiny, free, open-source app. No menu bar icon, no account, no ads.</p>
+<p align="center"><strong>Free, open-source live video wallpaper for Mac.</strong><br>
+Set any MP4 or MOV as your macOS desktop wallpaper, on a seamless loop.<br>
+No menu bar icon, no account, no ads.</p>
 
 <p align="center"><a href="https://alexlazarian.github.io/loopwall/">Website</a> &middot; <a href="https://github.com/alexlazarian/loopwall/releases/latest/download/Loopwall.zip">Download</a></p>
 
@@ -11,7 +12,7 @@ A tiny, free, open-source app. No menu bar icon, no account, no ads.</p>
 
 ## What it does
 
-macOS only animates Apple's own Aerial wallpapers, and they stop once you reach the desktop. Loopwall plays a video of your choice behind your desktop icons, on a seamless loop, forever.
+macOS has no built-in way to set your own video as a wallpaper. It only animates Apple's own Aerial wallpapers, and they stop once you reach the desktop. Loopwall is a lightweight animated wallpaper app for macOS: it plays a video of your choice behind your desktop icons, on a seamless loop, forever.
 
 - Plays on every display and every Space, muted, with clicks passing through to the desktop
 - Pauses while your display sleeps, so it costs nothing when you are away
