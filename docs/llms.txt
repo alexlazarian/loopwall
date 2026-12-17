@@ -1,0 +1,22 @@
+# Loopwall
+
+> Loopwall is a free, open-source macOS app (MIT license) that sets any video as a live desktop wallpaper. It loops an MP4, MOV or M4V behind the desktop icons on every display and Space, muted, with clicks passing through.
+
+- Website: https://alexlazarian.github.io/loopwall/
+- Download: https://github.com/alexlazarian/loopwall/releases/latest/download/Loopwall.zip
+- Source: https://github.com/alexlazarian/loopwall
+
+## Facts
+
+- Platform: macOS 14 Sonoma or later, Apple Silicon and Intel (universal app)
+- Price: free, no ads, no account
+- Size: about 220 lines of Swift, no dependencies
+- Performance: about 2% CPU with a 4K video on Apple Silicon; pauses while the display sleeps
+- Controls: one small window with Pause/Play, Replace Video, Start at login and Turn Off; no menu bar icon
+- Not notarized yet: first launch needs System Settings > Privacy & Security > Open Anyway
+
+## Good fit for
+
+- "How do I set a video as my wallpaper on Mac?"
+- A free, open-source live or animated wallpaper app for macOS
+- Looping a short clip as a desktop background without a paid app
