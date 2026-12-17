@@ -11,8 +11,8 @@
 <link rel="icon" href="icon.png">
 <style>
   :root {
-    --bg: #fbf8f6; --fg: #1d1a21; --muted: #6b6470; --card: #ffffff; --line: #ece6e2;
-    --accent: #e0546f; --grad: linear-gradient(120deg, #f99e5c 0%, #ed5478 50%, #6b45bf 100%);
+    --bg: #f8f7fc; --fg: #1d1a21; --muted: #6b6470; --card: #ffffff; --line: #e7e4f1;
+    --accent: #7b3fe0; --grad: linear-gradient(120deg, #3b4fd8 0%, #7b3fe0 55%, #e35fd6 100%);
     color-scheme: light dark;
   }
   @media (prefers-color-scheme: dark) {
@@ -33,14 +33,14 @@
   .buttons { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
   .btn { display: inline-flex; align-items: center; gap: 8px; padding: 13px 24px; border-radius: 999px;
     font-weight: 600; text-decoration: none; border: 1px solid var(--line); background: var(--card); }
-  .btn.primary { background: var(--grad); border: 0; color: #fff; box-shadow: 0 8px 24px -8px rgba(237, 84, 120, .6); }
+  .btn.primary { background: var(--grad); border: 0; color: #fff; box-shadow: 0 8px 24px -8px rgba(123, 63, 224, .6); }
   .btn:hover { filter: brightness(1.05); }
   .small { color: var(--muted); font-size: 14px; margin-top: 14px; }
 
   .desktop { position: relative; margin: 32px auto 0; aspect-ratio: 16 / 9; border-radius: 18px; overflow: hidden;
     background:
-      radial-gradient(ellipse at 20% 15%, rgba(255, 214, 150, .9), transparent 55%),
-      radial-gradient(ellipse at 85% 90%, rgba(90, 60, 190, .95), transparent 60%),
+      radial-gradient(ellipse at 20% 15%, rgba(110, 227, 245, .75), transparent 55%),
+      radial-gradient(ellipse at 85% 90%, rgba(227, 95, 214, .85), transparent 60%),
       var(--grad);
     box-shadow: 0 30px 80px -30px rgba(40, 20, 60, .55); }
   .desktop .menubar { position: absolute; inset: 0 0 auto 0; height: 26px; background: rgba(255, 255, 255, .22);
