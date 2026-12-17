@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Loopwall - any video as your Mac wallpaper</title>
+<meta name="description" content="Loopwall is a tiny, free, open-source Mac app that loops any video as your desktop wallpaper.">
+<meta property="og:title" content="Loopwall">
+<meta property="og:description" content="Any video, looping as your Mac wallpaper. Tiny, free and open source.">
+<meta property="og:image" content="https://alexlazarian.github.io/loopwall/icon.png">
+<link rel="icon" href="icon.png">
+<style>
+  :root {
+    --bg: #f8f7fc; --fg: #1d1a21; --muted: #6b6470; --card: #ffffff; --line: #e7e4f1;
+    --accent: #7b3fe0; --grad: linear-gradient(120deg, #3b4fd8 0%, #7b3fe0 55%, #e35fd6 100%);
+    color-scheme: light dark;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #121015; --fg: #f3eff5; --muted: #a69fab; --card: #1c1920; --line: #2b2730; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg);
+    font: 17px/1.55 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", sans-serif;
+    -webkit-font-smoothing: antialiased; }
+  a { color: inherit; }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 0 24px; }
+
+  header { padding: 72px 0 40px; text-align: center; }
+  header img.icon { width: 112px; height: 112px; }
+  h1 { font-size: clamp(44px, 8vw, 72px); line-height: 1; letter-spacing: -0.03em; margin: 16px 0 12px; }
+  .tagline { font-size: clamp(19px, 3vw, 24px); color: var(--muted); margin: 0 auto 32px; max-width: 560px; }
+  .tagline strong { color: var(--fg); font-weight: 600; }
+  .buttons { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 13px 24px; border-radius: 999px;
+    font-weight: 600; text-decoration: none; border: 1px solid var(--line); background: var(--card); }
+  .btn.primary { background: var(--grad); border: 0; color: #fff; box-shadow: 0 8px 24px -8px rgba(123, 63, 224, .6); }
+  .btn:hover { filter: brightness(1.05); }
+  .small { color: var(--muted); font-size: 14px; margin-top: 14px; }
+
+  .desktop { position: relative; margin: 32px auto 0; aspect-ratio: 16 / 9; border-radius: 18px; overflow: hidden;
+    background:
+      radial-gradient(ellipse at 20% 15%, rgba(110, 227, 245, .75), transparent 55%),
+      radial-gradient(ellipse at 85% 90%, rgba(227, 95, 214, .85), transparent 60%),
+      var(--grad);
+    box-shadow: 0 30px 80px -30px rgba(40, 20, 60, .55); }
+  .desktop .menubar { position: absolute; inset: 0 0 auto 0; height: 26px; background: rgba(255, 255, 255, .22);
+    backdrop-filter: blur(10px); }
+  .desktop .label { position: absolute; left: 24px; bottom: 20px; color: #fff; font-size: 14px; font-weight: 600;
+    background: rgba(0, 0, 0, .25); padding: 6px 12px; border-radius: 999px; }
+  .desktop picture img { position: absolute; right: 6%; top: 50%; transform: translateY(-50%); width: min(44%, 380px);
+    border-radius: 12px; box-shadow: 0 20px 50px -10px rgba(0, 0, 0, .5), 0 0 0 1px rgba(0, 0, 0, .12); }
+
+  section { padding: 72px 0 0; }
+  h2 { font-size: 32px; letter-spacing: -0.02em; margin: 0 0 24px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 22px 24px; }
+  .card h3 { margin: 0 0 6px; font-size: 18px; }
+  .card p { margin: 0; color: var(--muted); font-size: 16px; }
+  .why { font-size: 20px; color: var(--muted); max-width: 720px; }
+  .why strong { color: var(--fg); }
+
+  ol.steps { list-style: none; padding: 0; margin: 0; counter-reset: s; display: grid; gap: 14px; }
+  ol.steps li { counter-increment: s; position: relative; padding: 20px 24px 20px 72px; background: var(--card);
+    border: 1px solid var(--line); border-radius: 16px; }
+  ol.steps li::before { content: counter(s); position: absolute; left: 22px; top: 18px; width: 32px; height: 32px;
+    border-radius: 50%; background: var(--grad); color: #fff; font-weight: 700; display: grid; place-items: center; }
+  code { font: 14px ui-monospace, SFMono-Regular, Menlo, monospace; background: var(--line); padding: 2px 6px;
+    border-radius: 6px; word-break: break-all; }
+  .note { color: var(--muted); font-size: 15px; margin-top: 6px; }
+
+  footer { padding: 72px 0 48px; text-align: center; color: var(--muted); font-size: 15px; }
+  footer a { color: var(--muted); }
+
+  @media (max-width: 640px) {
+    header { padding-top: 48px; }
+    .desktop { aspect-ratio: 4 / 5; }
+    .desktop picture img { right: 50%; transform: translate(50%, -50%); width: 82%; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <img class="icon" src="icon.png" alt="Loopwall icon">
+    <h1>Loopwall</h1>
+    <p class="tagline"><strong>Any video, looping as your Mac wallpaper.</strong> A tiny, free, open-source app that stays out of your way.</p>
+    <div class="buttons">
+      <a class="btn primary" href="https://github.com/alexlazarian/loopwall/releases/latest/download/Loopwall.zip">Download for Mac</a>
+      <a class="btn" href="https://github.com/alexlazarian/loopwall">View on GitHub</a>
+    </div>
+    <p class="small">Free &middot; MIT license &middot; macOS 14 or later &middot; Apple Silicon and Intel</p>
+
+    <div class="desktop" role="img" aria-label="A Mac desktop with a video wallpaper and the Loopwall window">
+      <div class="menubar"></div>
+      <picture>
+        <source srcset="controls-dark.png" media="(prefers-color-scheme: dark)">
+        <img src="controls-light.png" alt="The Loopwall window: Playing, Pause, Replace Video, Start at login, Turn Off">
+      </picture>
+      <span class="label">Your video goes here</span>
+    </div>
+  </header>
+
+  <section>
+    <h2>Why</h2>
+    <p class="why">macOS only animates Apple's own Aerial wallpapers, and they freeze once you reach the desktop.
+      <strong>Loopwall plays the video you pick behind your desktop icons, on a seamless loop, forever.</strong></p>
+  </section>
+
+  <section>
+    <h2>Small on purpose</h2>
+    <div class="grid">
+      <div class="card"><h3>Seamless loop</h3><p>No gap or flash between loops, on every display and every Space.</p></div>
+      <div class="card"><h3>Light on battery</h3><p>About 2% CPU with a 4K video, and it pauses while your display sleeps.</p></div>
+      <div class="card"><h3>Out of your way</h3><p>Muted, clicks pass through, no menu bar icon. The Dock icon only shows while its window is open.</p></div>
+      <div class="card"><h3>One small window</h3><p>Pause, replace the video, start at login, or turn it off. That's all of it.</p></div>
+      <div class="card"><h3>Starts with your Mac</h3><p>Optional. It starts quietly at login, with no window.</p></div>
+      <div class="card"><h3>Open source</h3><p>About 220 lines of Swift, no dependencies, MIT licensed. Read it in five minutes.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Install</h2>
+    <ol class="steps">
+      <li><a href="https://github.com/alexlazarian/loopwall/releases/latest/download/Loopwall.zip">Download Loopwall.zip</a>, unzip it, and drag <strong>Loopwall</strong> into Applications.</li>
+      <li>Open it. Loopwall is not notarized by Apple, so macOS blocks the first launch: open <strong>System Settings &gt; Privacy &amp; Security</strong>, scroll down, and click <strong>Open Anyway</strong>.
+        <div class="note">Or run this once in Terminal: <code>xattr -dr com.apple.quarantine /Applications/Loopwall.app</code></div></li>
+      <li>Click <strong>Choose Video...</strong> and pick any <code>.mp4</code> or <code>.mov</code>. Tick <strong>Start at login</strong> if you want it every day.</li>
+    </ol>
+    <p class="note">Prefer to build it yourself? <code>git clone https://github.com/alexlazarian/loopwall.git &amp;&amp; cd loopwall &amp;&amp; ./build.sh install</code></p>
+  </section>
+
+  <footer>
+    Made by <a href="https://github.com/alexlazarian">@alexlazarian</a> &middot; <a href="https://github.com/alexlazarian/loopwall">Source on GitHub</a> &middot; MIT license
+  </footer>
+</div>
+</body>
+</html>
